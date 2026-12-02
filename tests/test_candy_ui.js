@@ -46,6 +46,18 @@ const context=vm.createContext({
 vm.runInContext(app.slice(start,end),context);
 const families=vm.runInContext('candyFamilies()',context);
 assert.equal(families.length,candy.families.length,'All validated families must appear, including new releases');
+const growlitheCandy=families.find(f=>f.id===58);
+assert.ok(growlitheCandy,'Existing Growlithe candy must remain available');
+assert.equal(growlitheCandy.label,'ガーディのアメ',
+  'Hisui forms must not replace the normal-form candy label');
+assert.equal(growlitheCandy.type,'fire',
+  'Hisui Rock specialty must not change the existing Fire candy type');
+assert.equal(growlitheCandy.unknown,false);
+assert.deepEqual([...growlitheCandy.members],[58,59]);
+assert.deepEqual(growlitheCandy.memberNames,['ガーディ','ウインディ']);
+assert.equal(families.filter(f=>f.members.some(id=>id===58||id===59)).length,1,
+  'One shared candy family; Hisui forms must not create another candy');
+
 if(families.some(f=>f.id===546)){
  const cottonee=families.find(f=>f.id===546);
  assert.equal(cottonee.label,'モンメンのアメ');
