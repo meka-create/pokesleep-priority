@@ -34,10 +34,18 @@ for key, (_, fields) in OFFICIAL_ENCOUNTERS.items():
 BASE[710] = BASE[711] = int('4h',36)
 
 
+# The same National Dex numbers represent different Pokémon Sleep forms.
+# Avoid assigning default Growlithe/Arcanine fields to the Hisui entries.
+for key, (_, fields) in OFFICIAL_ENCOUNTERS.items():
+    if key.endswith(':Hisui'):
+        OVERRIDES[key]=sum(1 << island for island in fields)
+
 def apply(master):
     for p in master['pokemon']:
         mask=OVERRIDES.get(p['key'], BASE.get(p['id'],0) if not (p['form'] and p['id'] in (25,133,363)) else 0)
         p['islands']=[i for i in range(9) if mask&(1<<i)]
+        if p['key'] in OFFICIAL_ENCOUNTERS:
+            p['sleep']=OFFICIAL_ENCOUNTERS[p['key']][0]
     if len(master['pokemon'])<200 or len([p for p in master['pokemon'] if p['islands']])<200:
         raise ValueError('Incomplete embedded island data')
     coverage={i for p in master['pokemon'] for i in p['islands']}
