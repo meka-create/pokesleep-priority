@@ -23,6 +23,22 @@ class CandyUpdaterTest(unittest.TestCase):
         self.assertEqual(legends,[150,151,243,244,245,380,381,488,491])
         self.assertEqual(pending,[56])
 
+
+    def test_hisui_forms_share_growlithe_candy(self):
+        # A Pokémon Sleep regional form adds a Pokédex card, never a separate
+        # Cram-o-matic candy family. The item type stays standard-form Fire.
+        mons=self.master['pokemon']
+        for id in (58,59):
+            self.assertEqual(len([p for p in mons if p['id']==id]),2)
+        family=next(f for f in self.candy['families'] if f['id']==58)
+        self.assertEqual(family['labelId'],58)
+        self.assertEqual(family['members'],[58,59])
+        self.assertEqual(family['type'],'fire')
+        self.assertEqual(family['special']['regional'],[58,59])
+        self.assertEqual(len([f for f in self.candy['families']
+                              if 58 in f['members'] or 59 in f['members']]),1)
+        self.assertEqual(len(self.candy['families']),109)
+
     def test_new_cottonee_whimsicott_family_after_release(self):
         released={p['id'] for p in self.master['pokemon']}
         if 546 in released or 547 in released:
