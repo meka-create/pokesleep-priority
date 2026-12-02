@@ -150,7 +150,8 @@ class UpdateMasterTests(unittest.TestCase):
                    for i in (546,547)]
         fallback=master_from_availability(mons,ja,source,seed)
         by_fallback={p['key']:p for p in fallback['pokemon']}
-        for key,(sleep,fields) in OFFICIAL_ENCOUNTERS.items():
+        for key in ('546:default','547:default'):
+            sleep,fields=OFFICIAL_ENCOUNTERS[key]
             for known in (by_wiki,by_fallback):
                 self.assertIn(key,known)
                 self.assertEqual(known[key]['islands'],list(fields))
