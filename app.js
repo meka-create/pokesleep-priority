@@ -173,7 +173,7 @@
   // with its normal form: show the name fallback until a regional ID resolves.
   const SPRITE_ROOT='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
   const REGION_SUFFIX={Alola:'alola',Galar:'galar',Hisui:'hisui',Paldea:'paldea'};
-  const VERIFIED_REGIONAL_IDS={'37:Alola':10103,'38:Alola':10104,'194:Paldea':10253};
+  const VERIFIED_REGIONAL_IDS={'37:Alola':10103,'38:Alola':10104,'194:Paldea':10253,'58:Hisui':10229,'59:Hisui':10230};
   const regionalSpriteIds=fromLocal('gense-note-regional-sprites-v1',{});
   function isRegional(p){return Boolean(REGION_SUFFIX[p.form])&&p.id!==980 /* Clodsire is a normal species, not Paldean Wooper */}
   function spriteId(p){
