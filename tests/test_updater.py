@@ -150,7 +150,8 @@ class UpdateMasterTests(unittest.TestCase):
                    for i in (546,547)]
         fallback=master_from_availability(mons,ja,source,seed)
         by_fallback={p['key']:p for p in fallback['pokemon']}
-        for key,(sleep,fields) in OFFICIAL_ENCOUNTERS.items():
+        for key in ('546:default','547:default'):
+            sleep,fields=OFFICIAL_ENCOUNTERS[key]
             for known in (by_wiki,by_fallback):
                 self.assertIn(key,known)
                 self.assertEqual(known[key]['islands'],list(fields))
@@ -158,6 +159,36 @@ class UpdateMasterTests(unittest.TestCase):
         # Never add a release to the Pokédex solely because official metadata exists.
         without_new=m.assemble(mons[:-2],ja,records,seed)
         self.assertNotIn('546:default',{p['key'] for p in without_new['pokemon']})
+
+
+    def test_hisui_preview_20261207_allowed_without_all_future_species(self):
+        import datetime as dt
+        future=[
+            {'id':58,'name':'Growlithe (Hisui)','form':'Hisui','arrival':'2026-12-07','sleepType':'snoozing'},
+            {'id':59,'name':'Arcanine (Hisui)','form':'Hisui','arrival':'2026-12-07','sleepType':'snoozing'},
+            {'id':999,'name':'Future Other','arrival':'2026-12-07','sleepType':'snoozing'},
+        ]
+        announced=m.released_species(future,today=dt.date(2026,12,2))
+        self.assertEqual({f"{p['id']}:{p.get('form') or 'default'}" for p in announced},
+                         {'58:Hisui','59:Hisui'})
+        # The confirmed entries are independent from normal Growlithe/Arcanine
+        # and must not inherit their default-form field masks.
+        seed=make_seed()
+        pokemon=[dict(id=p['id'],name=p['name'],form=p.get('form',''),sleepType='snoozing')
+                 for p in seed['pokemon']]
+        pokemon.extend(announced)
+        rec={(p['id'],m.clean(p['name']),'すやすや',area)
+             for area in range(9) for p in seed['pokemon'][:160]}
+        assembled=m.assemble(pokemon,{'Growlithe (Hisui)':'ガーディ (ヒスイ)',
+                                      'Arcanine (Hisui)':'ウインディ (ヒスイ)'},rec,seed)
+        by_key={p['key']:p for p in assembled['pokemon']}
+        self.assertEqual(len(assembled['pokemon']),247)
+        for key in ('58:Hisui','59:Hisui'):
+            self.assertEqual(by_key[key]['islands'],[0,2,3,7,8])
+            self.assertEqual(by_key[key]['sleep'],'すやすや')
+            self.assertEqual(by_key[key]['form'],'Hisui')
+        self.assertNotEqual(by_key['58:default']['islands'],[0,2,3,7,8])
+        self.assertNotEqual(by_key['59:default']['islands'],[0,2,3,7,8])
 
     def test_future_upstream_arrival_not_imported_early(self):
         import datetime as dt

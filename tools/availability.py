@@ -17,6 +17,7 @@ def map_form(entry):
         return 'default'  # Dream style, not a separate selectable species.
     if slug=='clodsire':return 'Paldea'  # Upstream data models Clodsire in the Paldea form.
     if 'alolan_' in slug:return 'Alola'
+    if slug.startswith(('hisuian_','hisui_')) or slug.endswith(('_hisui','_hisuian')):return 'Hisui'
     if 'paldean_' in slug:return 'Paldea'
     if slug.startswith('pumpkaboo_') or slug.startswith('gourgeist_'):
         for token,form in (('small','Small'),('medium','Medium'),('large','Large'),('jumbo','Jumbo')):
