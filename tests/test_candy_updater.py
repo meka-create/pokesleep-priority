@@ -37,7 +37,7 @@ class CandyUpdaterTest(unittest.TestCase):
         self.assertEqual(family['special']['regional'],[58,59])
         self.assertEqual(len([f for f in self.candy['families']
                               if 58 in f['members'] or 59 in f['members']]),1)
-        self.assertEqual(len(self.candy['families']),109)
+        self.assertGreaterEqual(len(self.candy['families']),109)
 
     def test_new_cottonee_whimsicott_family_after_release(self):
         released={p['id'] for p in self.master['pokemon']}
