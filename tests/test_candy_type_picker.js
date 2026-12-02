@@ -7,7 +7,7 @@ const style=fs.readFileSync(path.join(root,'styles.css'),'utf8');
 const master=JSON.parse(fs.readFileSync(path.join(root,'data/candy-master.json'),'utf8'));
 const types=['normal','fire','water','electric','grass','ice','fighting','poison',
  'ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'];
-assert.equal(master.families.length,108);
+assert.ok(master.families.length>=108,'New Pokémon candy families must not be rejected by a frozen count');
 assert.equal(new Set(master.families.map(x=>x.type)).size,18);
 assert.ok(html.includes('id="candy-type-listbox"'));
 assert.ok(html.includes('role="listbox"')&&html.includes('hidden></div>'));
