@@ -41,6 +41,22 @@ class IslandSnapshotTests(unittest.TestCase):
                 self.assertEqual(self.by_key[key]['sleep'],sleep)
                 self.assertEqual(self.by_key[key]['islands'],list(fields))
 
+
+    def test_announced_hisui_forms_are_separate_and_early_visible(self):
+        self.assertEqual(len(self.master['pokemon']),249)
+        from official_fields import OFFICIAL_PREVIEW_KEYS
+        self.assertEqual(OFFICIAL_PREVIEW_KEYS,frozenset({'58:Hisui','59:Hisui'}))
+        for key,id,sprite in [('58:Hisui',58,10229),('59:Hisui',59,10230)]:
+            h=self.by_key[key]
+            original=self.by_key[f'{id}:default']
+            self.assertEqual(h['form'],'Hisui')
+            self.assertEqual(h['islands'],[0,2,3,7,8])
+            self.assertEqual(h['sleep'],'すやすや')
+            self.assertEqual(h['spriteId'],sprite)
+            self.assertEqual(original['form'],'')
+            self.assertNotEqual(original['islands'],h['islands'])
+            self.assertNotIn('spriteId',original)
+
     def test_forms_do_not_inherit_other_region(self):
         self.assertTrue({3,7}.issubset(self.by_key['37:Alola']['islands']))
         self.assertTrue({0,2,6,7}.issubset(self.by_key['37:default']['islands']))
@@ -51,6 +67,9 @@ class IslandSnapshotTests(unittest.TestCase):
         self.assertEqual(len(FIELD_KEYS),9)
         self.assertEqual(map_form({'id':'alolan_vulpix'}),'Alola')
         self.assertEqual(map_form({'id':'paldean_wooper'}),'Paldea')
+        self.assertEqual(map_form({'id':'hisuian_growlithe'}),'Hisui')
+        self.assertEqual(map_form({'id':'growlithe_hisui'}),'Hisui')
+        self.assertEqual(map_form({'id':'arcanine_hisui'}),'Hisui')
         self.assertEqual(map_form({'id':'pumpkaboo_jumbo'}),'Jumbo')
         self.assertEqual(map_form({'id':'toxtricity_low_key_form'}),'Low Key')
         self.assertEqual(map_form({'id':'ditto_mew'}),'default')
@@ -63,7 +82,8 @@ class IslandSnapshotTests(unittest.TestCase):
         for key,name in CANONICAL_NAMES.items():
             self.assertEqual(self.by_key[key]['name'],name)
         for key in ('25:Halloween','133:Halloween','37:Alola','38:Alola',
-                    '194:Paldea','849:Amped','849:Low Key','980:Paldea'):
+                    '194:Paldea','849:Amped','849:Low Key','980:Paldea',
+                    '58:Hisui','59:Hisui'):
             self.assertIn(key,self.by_key)
 
     def test_ratings_storage_independent_from_master(self):
