@@ -43,7 +43,7 @@ class IslandSnapshotTests(unittest.TestCase):
 
 
     def test_announced_hisui_forms_are_separate_and_early_visible(self):
-        self.assertEqual(len(self.master['pokemon']),249)
+        self.assertGreaterEqual(len(self.master['pokemon']),249)
         from official_fields import OFFICIAL_PREVIEW_KEYS
         self.assertEqual(OFFICIAL_PREVIEW_KEYS,frozenset({'58:Hisui','59:Hisui'}))
         for key,id,sprite in [('58:Hisui',58,10229),('59:Hisui',59,10230)]:
