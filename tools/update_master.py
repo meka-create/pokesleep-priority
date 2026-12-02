@@ -17,7 +17,7 @@ from bs4 import BeautifulSoup
 from seed import make_seed, REGIONAL_SPRITE_IDS, disambiguate_form_name
 from availability import master_from_availability
 from species_policy import included, name_for, normalize_records
-from official_fields import OFFICIAL_ENCOUNTERS
+from official_fields import OFFICIAL_ENCOUNTERS, OFFICIAL_PREVIEW_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT/'data'/'master.json'
@@ -190,7 +190,8 @@ def released_species(pokemon_data, today=None):
         if arrival:
             try: release=dt.date.fromisoformat(arrival)
             except (TypeError,ValueError):continue
-            if release>today:continue
+            if release>today and f"{entry.get('id')}:{entry.get('form') or 'default'}" not in OFFICIAL_PREVIEW_KEYS:
+                continue
         result.append(entry)
     return result
 
