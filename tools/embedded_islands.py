@@ -24,21 +24,15 @@ OVERRIDES = {
 }
 # Oct 26 release: official list for both Misdreavus and Mismagius.
 BASE[200] = BASE[429] = (1<<0)|(1<<3)|(1<<5)|(1<<7)
-# Official 2026-11-16 releases: preserve their confirmed fields in offline
-# rebuilds too, even if the October 2026 source has no entries yet.
-for key, (_, fields) in OFFICIAL_ENCOUNTERS.items():
-    BASE[int(key.split(':')[0])]=sum(1 << island for island in fields)
 # All Pumpkaboo/Gourgeist sizes share the same species appearance locations;
 # source explicitly lists medium-size entries; apply to other sizes only when
 # the regular species is known to be available on the island.
 BASE[710] = BASE[711] = int('4h',36)
 
 
-# The same National Dex numbers represent different Pokémon Sleep forms.
-# Avoid assigning default Growlithe/Arcanine fields to the Hisui entries.
+# Key by form so costume and regional fields never replace the default.
 for key, (_, fields) in OFFICIAL_ENCOUNTERS.items():
-    if key.endswith(':Hisui'):
-        OVERRIDES[key]=sum(1 << island for island in fields)
+    OVERRIDES[key]=sum(1 << island for island in fields)
 
 def apply(master):
     for p in master['pokemon']:

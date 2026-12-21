@@ -18,4 +18,10 @@ OFFICIAL_ENCOUNTERS = {
     # https://www.pokemonsleep.net/news/343537393738363838353333363932343138/
     '58:Hisui': ('すやすや', (0, 2, 3, 7, 8)),  # ガーディ（ヒスイ）
     '59:Hisui': ('すやすや', (0, 2, 3, 7, 8)),  # ウインディ（ヒスイ）
+    # https://www.pokemonsleep.net/news/343730373637353830303339303836303831/
+    '872:default': ('うとうと', (0, 3, 7)),  # ユキハミ
+    '873:default': ('うとうと', (0, 3, 7)),  # モスノウ
+    # Holiday habitat, like other costumes, does not indicate year-round availability.
+    # https://www.pokemonsleep.net/news/343734363633303739343630373332393334/
+    '447:Holiday': ('ぐっすり', (0, 7)),  # リオル (ホリデー)
 }
