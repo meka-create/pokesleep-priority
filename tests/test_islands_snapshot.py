@@ -57,6 +57,22 @@ class IslandSnapshotTests(unittest.TestCase):
             self.assertNotEqual(original['islands'],h['islands'])
             self.assertNotIn('spriteId',original)
 
+    def test_december_holiday_fields_and_offline_rebuild(self):
+        from copy import deepcopy
+        from embedded_islands import apply
+        rebuilt={p['key']:p for p in apply(deepcopy(self.master))['pokemon']}
+        for key,name,sleep,fields in [
+            ('872:default','ユキハミ','うとうと',[0,3,7]),
+            ('873:default','モスノウ','うとうと',[0,3,7]),
+            ('447:Holiday','リオル (ホリデー)','ぐっすり',[0,7]),
+        ]:
+            for source in (self.by_key,rebuilt):
+                p=source[key]
+                self.assertEqual((p['name'],p['sleep'],p['islands']),(name,sleep,fields))
+        self.assertEqual(rebuilt['447:default']['islands'],[0,2,3])
+        self.assertEqual(self.by_key['447:default']['name'],'リオル')
+        self.assertEqual(map_form({'id':'riolu_holiday'}),'Holiday')
+
     def test_forms_do_not_inherit_other_region(self):
         self.assertTrue({3,7}.issubset(self.by_key['37:Alola']['islands']))
         self.assertTrue({0,2,6,7}.issubset(self.by_key['37:default']['islands']))

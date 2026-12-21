@@ -46,6 +46,13 @@ const context=vm.createContext({
 vm.runInContext(app.slice(start,end),context);
 const families=vm.runInContext('candyFamilies()',context);
 assert.equal(families.length,candy.families.length,'All validated families must appear, including new releases');
+for(const [id,label,type,members] of [[872,'ユキハミのアメ','ice',[872,873]],[447,'リオルのアメ','fighting',[447,448]]]){
+  const matches=families.filter(f=>f.members.includes(id));
+  assert.equal(matches.length,1);
+  assert.equal(matches[0].label,label);
+  assert.equal(matches[0].type,type);
+  assert.deepEqual([...matches[0].members],members);
+}
 const growlitheCandy=families.find(f=>f.id===58);
 assert.ok(growlitheCandy,'Existing Growlithe candy must remain available');
 assert.equal(growlitheCandy.label,'ガーディのアメ',
